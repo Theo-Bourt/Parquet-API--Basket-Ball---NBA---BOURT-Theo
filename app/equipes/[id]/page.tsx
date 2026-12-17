@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GameCard from "@/components/GameCard";
@@ -20,6 +21,7 @@ export default async function TeamPage({ params }: PageProps<"/equipes/[id]">) {
   if (!team) notFound();
 
   // Fenêtre de 3 semaines en arrière et 10 jours en avant
+  await io();
   const today = todayInNewYork();
   const games = await getTeamGames(id, addDays(today, -21), addDays(today, 10));
 

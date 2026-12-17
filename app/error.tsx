@@ -1,13 +1,21 @@
 "use client";
 
-// Affiché si un appel à l'API échoue (clé invalide, quota dépassé, API indisponible…).
+import { useEffect } from "react";
+
+// Affiché si un appel à l'API échoue (quota dépassé, clé invalide, API indisponible…).
+// En production, Next.js masque le message d'erreur du serveur : on affiche donc un texte fixe.
 export default function ErrorPage({ error, retry }: { error: unknown; retry: () => void }) {
-  const message = error instanceof Error ? error.message : "Erreur inconnue";
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
 
   return (
     <div role="alert" className="rounded-lg border border-red-300 bg-red-50 p-6">
       <h1 className="text-xl font-bold">Impossible de charger les données</h1>
-      <p className="mt-2 text-stone-800">{message}</p>
+      <p className="mt-2 text-stone-800">
+        L&apos;API NBA n&apos;a pas répondu. Elle limite le nombre de requêtes à 5 par minute : patientez un
+        instant puis réessayez.
+      </p>
       <button
         type="button"
         onClick={() => retry()}
