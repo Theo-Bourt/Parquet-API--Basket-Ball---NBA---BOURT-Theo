@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Parquet
 
-## Getting Started
+> Les équipes, les résultats et les joueurs NBA, en français et lisibles sur téléphone.
 
-First, run the development server:
+**Application en ligne :** https://votre-projet.vercel.app _(à compléter après le déploiement)_
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Présentation
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Objet :** consulter l'actualité sportive de la NBA à partir de l'API publique [balldontlie](https://www.balldontlie.io).
+- **Finalité :** retrouver en quelques secondes les scores d'une nuit de match, la forme récente d'une équipe ou la fiche d'un joueur. Les horaires sont convertis à l'heure de Paris, les tailles et poids en mètres et kilos.
+- **Public visé :** les fans français de NBA, qui suivent les matchs (joués la nuit pour l'Europe) surtout depuis leur téléphone, le matin.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Parcours principal :** l'utilisateur ouvre « Matchs », voit les scores de la nuit, touche une équipe et arrive sur sa page avec ses derniers résultats et ses prochains matchs.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stack technique
 
-## Learn More
+- Next.js 16 (App Router), TypeScript
+- Framework CSS : **Tailwind CSS v4**. Justification : les classes responsive (`sm:`, `md:`, `lg:`) se lisent directement dans le JSX, ce qui rend les changements de mise en page faciles à suivre, et seul le CSS réellement utilisé est généré (pas de JavaScript ajouté, contrairement aux composants Bootstrap).
+- Données : `fetch()` côté serveur, mise en cache avec `"use cache"` et `cacheLife()`
 
-To learn more about Next.js, take a look at the following resources:
+## Lancement du projet
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Créer un compte gratuit sur https://app.balldontlie.io et copier la clé d'API
+2. Copier `.env.example` en `.env.local` et renseigner `BALLDONTLIE_API_KEY`
+3. `npm install`
+4. `npm run dev`, puis ouvrir http://localhost:3000
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Sans clé, l'application fonctionne sur les données simulées de `lib/mock.ts`.
 
-## Deploy on Vercel
+## Architecture
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Route | Contenu |
+| --- | --- |
+| `/` | Les 30 équipes, classées par conférence et par division |
+| `/equipes/[id]` | Fiche d'une équipe : bilan, derniers résultats (3 semaines), matchs à venir (10 jours) |
+| `/matchs?date=AAAA-MM-JJ` | Matchs d'une journée, navigation jour par jour ou par calendrier |
+| `/joueurs?q=nom` | Recherche de joueurs (formulaire GET, fonctionne sans JavaScript) |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` : pages, `loading.tsx` (états de chargement), `error.tsx` (erreurs d'API), `not-found.tsx`
+- `components/` : `Header` (seul composant client, pour le menu mobile), `GameCard`, `PlayerList`, `TeamBadge`, `Loading`
+- `lib/nba.ts` : couche de service, seule à connaître les URL de l'API
+- `lib/types.ts` : types des réponses de l'API
+- `lib/format.ts` : dates, fuseaux horaires, conversions d'unités
+- `lib/mock.ts` : données simulées
+
+## API
+
+Toutes les requêtes passent par le serveur (la clé n'est jamais envoyée au navigateur). Le quota gratuit est de 5 requêtes par minute, d'où la mise en cache.
+
+| Endpoint | Usage | Cache | Documentation |
+| --- | --- | --- | --- |
+| `GET /v1/teams` | Liste des équipes (accueil) | `weeks` | [Teams](https://docs.balldontlie.io) |
+| `GET /v1/teams/{id}` | En-tête de la page équipe | `weeks` | [Team](https://docs.balldontlie.io) |
+| `GET /v1/games` | Matchs d'un jour (`dates[]`) et d'une équipe (`team_ids[]`, `start_date`, `end_date`) | `minutes` | [Games](https://docs.balldontlie.io) |
+| `GET /v1/players` | Recherche de joueurs (`search`) | `days` | [Players](https://docs.balldontlie.io) |
+
+## Responsive
+
+Conception mobile-first : les styles de base visent un écran de 320px, les préfixes ajoutent des colonnes quand la place le permet.
+
+| Point de rupture | Changement de mise en page | Justification |
+| --- | --- | --- |
+| < 640px | Une seule colonne partout, menu replié derrière un bouton « Menu », date au-dessus des boutons Veille / Lendemain | Une carte de match a besoin d'environ 300px pour afficher le nom complet des deux équipes et le score sur une ligne |
+| `sm` 640px | Divisions sur 2 colonnes, joueurs en cartes sur 2 colonnes, barre de dates sur une seule ligne | Deux listes de ~300px tiennent côte à côte |
+| `md` 768px | Menu affiché en entier ; matchs sur 2 colonnes ; joueurs en **tableau** | Les 3 liens tiennent dans l'en-tête ; un tableau à 5 colonnes reste lisible sans défilement horizontal |
+| `lg` 1024px | Divisions sur 3 colonnes (une conférence par ligne) ; page équipe en 2 colonnes (résultats / à venir) ; colonnes « Pays » et « Draft » ajoutées au tableau | Les 3 divisions d'une conférence se comparent d'un coup d'œil |
+| `xl` 1280px | Matchs sur 3 colonnes | Une soirée compte souvent 6 à 12 matchs : 3 colonnes évitent un long défilement |
+
+Le contenu est limité à 1152px de large (`max-w-6xl`) pour garder des lignes lisibles sur grand écran.
+
+## Captures d'écran
+
+| Mobile | Tablette | Desktop |
+| --- | --- | --- |
+| ![](docs/mobile.png) | ![](docs/tablette.png) | ![](docs/desktop.png) |
+
+## Audits
+
+Réalisés sur la version déployée, en mode mobile.
+
+| Page | Lighthouse (perf. / access. / bonnes pratiques / SEO) | EcoIndex |
+| --- | --- | --- |
+| `/` | | |
+| `/matchs` | | |
+| `/equipes/14` | | |
+| `/joueurs?q=curry` | | |
+
+## Accessibilité
+
+- Lien d'évitement « Aller au contenu », focus visible sur tous les éléments
+- Menu mobile : vrai `<button>` avec `aria-expanded`, fermeture par Échap, cibles de 44px minimum
+- Lien actif signalé par `aria-current="page"`
+- Tableau des joueurs avec en-têtes `<th scope>`, statistiques mobiles en liste de définitions
+- Contraste de l'orange (#c2410c) sur blanc : 5,2:1
+- Animation du chargement désactivée si `prefers-reduced-motion`

@@ -1,0 +1,102 @@
+# AI_LOG
+
+Outil utilisé : assistant d’IA générative intégré à VS Code.
+
+## Entrée 1 — Navigation principale et menu mobile (`components/Header.tsx`)
+
+### 1. Spécification (rédigée avant le prompt)
+
+- **Objectif** : accéder aux trois sections (Équipes, Matchs, Joueurs) depuis toutes les pages, en sachant où l'on se trouve.
+- **Comportement responsive** :
+  - Petit écran : logo + bouton « Menu » ; les liens s'affichent en colonne sous l'en-tête à l'ouverture.
+  - Moyen écran : les trois liens sont visibles en ligne, le bouton disparaît.
+  - Grand écran : idem, contenu centré sur 1152px maximum.
+  - Justification des seuils : à 768px, le logo et les trois liens tiennent sur une ligne sans se chevaucher.
+- **Contraintes** : vrai `<button>` avec `aria-expanded` et `aria-controls`, fermeture avec Échap, cibles tactiles de 44px, lien actif signalé par `aria-current`. Seul ce composant doit être client.
+- **Critères d'acceptation** : menu utilisable au clavier et au toucher, `npm run build` sans erreur.
+
+### 2. Prompt
+
+> Réalise ce projet, je veux une API sur la NBA. Je veux quelque chose de relativement simple sans que ça paraisse IA. Ne fait pas de code compliqué
+
+(La spécification ci-dessus a ensuite servi de base à la génération du composant.)
+
+### 3. Analyse du résultat
+
+| Élément proposé | Décision | Justification |
+| --- | --- | --- |
+| Bouton `<button aria-expanded aria-controls>` | Conservé | Accessible au clavier et annoncé par les lecteurs d'écran |
+| Lien actif calculé avec `usePathname()` | Corrigé | Le build échouait sur `/equipes/[id]` : avec Cache Components, l'URL n'est connue qu'à la requête. Remplacé par `useSelectedLayoutSegment()` dans un sous-composant entouré de `<Suspense>`, dont le fallback affiche les mêmes liens sans état actif |
+| Lien actif signalé par `aria-current="page"`, aussi utilisé pour le style | Conservé | L'information ne repose pas uniquement sur la couleur |
+| Fermeture du menu au clic sur un lien | Conservé | Sinon le menu reste ouvert après la navigation côté client |
+
+### 4. Vérification
+
+- [x] Testé à 360px, 768px, 1280px
+- [ ] Testé au clavier (Tab, Entrée, Échap)
+- [ ] Testé avec agrandissement à 200 %
+- [x] `npm run build` sans erreur
+
+## Entrée 2 — Couche de service (`lib/nba.ts`)
+
+### 1. Spécification (rédigée avant le prompt)
+
+- **Objectif** : regrouper tous les appels à balldontlie dans des fonctions typées ; les pages ne connaissent pas les URL.
+- **Comportement responsive** : sans objet.
+- **Contraintes** : clé lue côté serveur uniquement (`BALLDONTLIE_API_KEY`, sans `NEXT_PUBLIC_`), aucun `any`, quota de 5 requêtes par minute à respecter, mêmes signatures que les fonctions simulées pour ne pas toucher aux pages lors du branchement.
+- **Critères d'acceptation** : les pages fonctionnent avec et sans clé ; une clé invalide ou un quota dépassé affichent un message compréhensible.
+
+### 2. Prompt
+
+> Même prompt que l'entrée 1, puis : passer de `lib/mock.ts` à l'API réelle en gardant les mêmes signatures.
+
+### 3. Analyse du résultat
+
+| Élément proposé | Décision | Justification |
+| --- | --- | --- |
+| Paramètres construits avec `URLSearchParams` | Conservé | Encodage correct des valeurs (espaces, crochets de `team_ids[]`) |
+| `"use cache"` + `cacheLife` différent par fonction | Conservé | `weeks` pour les équipes (stables), `minutes` pour les scores, `days` pour les joueurs : limite les appels face au quota |
+| Message d'erreur détaillé affiché dans `error.tsx` via `error.message` | Corrigé | En production, Next.js masque le message des erreurs serveur : `error.tsx` affiche désormais un texte fixe, le détail reste dans les logs |
+| Recherche directe de « LeBron James » | Corrigé | L'API cherche dans le prénom **ou** le nom : on envoie le dernier mot puis on filtre sur le nom complet |
+| Composant d'erreur nommé `Error` | Corrigé | Il masquait la classe globale `Error` et cassait `instanceof Error` (erreur TypeScript) ; renommé `ErrorPage` |
+| Filtre des équipes `id <= 30` | Conservé | `/teams` renvoie aussi d'anciennes franchises ; les 30 actuelles ont les id 1 à 30 |
+
+### 4. Vérification
+
+- [x] Lancement avec une clé invalide : message « Clé d'API refusée » dans les logs serveur, page d'erreur affichée
+- [x] Lancement sans clé : données simulées
+- [ ] Lancement avec une vraie clé (à refaire après création du compte)
+- [x] `npm run build` et `npm run lint` sans erreur
+
+## Entrée 3 — Page des matchs (`app/matchs/page.tsx`)
+
+### 1. Spécification (rédigée avant le prompt)
+
+- **Objectif** : voir les matchs d'une journée et passer facilement d'un jour à l'autre.
+- **Comportement responsive** :
+  - Petit écran : date en haut sur toute la largeur, boutons « Veille » / « Lendemain » côte à côte en dessous, une carte de match par ligne.
+  - Moyen écran : barre de dates sur une ligne, cartes sur 2 colonnes.
+  - Grand écran : cartes sur 3 colonnes à partir de 1280px.
+  - Justification des seuils : une carte a besoin d'environ 300px pour le nom complet des équipes et le score.
+- **Contraintes** : date dans l'URL (`?date=`) pour pouvoir partager et revenir en arrière, formulaire GET sans JavaScript, heures converties pour Paris, état « aucun match ».
+- **Critères d'acceptation** : pas de défilement horizontal à 320px, date invalide dans l'URL ignorée.
+
+### 2. Prompt
+
+> Même prompt que l'entrée 1.
+
+### 3. Analyse du résultat
+
+| Élément proposé | Décision | Justification |
+| --- | --- | --- |
+| Date du jour calculée avec `new Date()` directement dans la page | Corrigé | Erreur Next.js « unstable value `new Date()` while prerendering » : la date aurait été figée au build. Ajout de `await io()` avant la lecture |
+| Date « du jour » au fuseau de New York | Conservé | Les matchs NBA sont datés à l'heure américaine : à 8 h à Paris, les matchs de la nuit sont ceux de la veille à New York |
+| Barre « Veille / date / Lendemain » sur une ligne avec retour à la ligne automatique | Corrigé | À 360px, la date se retrouvait entre les deux boutons empilés. Réorganisée avec `order` : date au-dessus, boutons côte à côte |
+
+### 4. Vérification
+
+- [x] Testé à 360px, 768px, 1280px
+- [ ] Testé au clavier
+- [ ] Testé avec agrandissement à 200 %
+- [x] `npm run build` sans erreur
+- Autres : date invalide (`?date=abc`) → retour à la date du jour
