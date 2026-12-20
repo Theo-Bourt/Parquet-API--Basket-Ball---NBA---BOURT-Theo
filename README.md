@@ -29,6 +29,8 @@
 
 Sans clé, l'application fonctionne sur les données simulées de `lib/mock.ts`.
 
+Avec une clé, `npm run build` appelle `/teams` pour générer l'accueil : si le quota vient d'être atteint, le build échoue et il faut le relancer une minute plus tard.
+
 ## Architecture
 
 | Route | Contenu |
