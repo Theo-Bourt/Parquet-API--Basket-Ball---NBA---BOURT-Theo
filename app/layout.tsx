@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Intro />
         <a
           href="#contenu"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-white focus:p-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-white focus:text-stone-900 focus:p-2"
         >
           Aller au contenu
         </a>
@@ -26,9 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="contenu" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:py-10">
           {children}
         </main>
-        <footer className="border-t border-stone-200 py-4 text-center text-sm text-stone-600">
+        <footer className="bg-stone-900 py-4 text-center text-sm text-stone-300">
           Données :{" "}
-          <a href="https://www.balldontlie.io" className="underline hover:text-accent">
+          <a href="https://www.balldontlie.io" className="underline hover:text-orange-400">
             balldontlie.io
           </a>{" "}
           · Projet étudiant EPSI

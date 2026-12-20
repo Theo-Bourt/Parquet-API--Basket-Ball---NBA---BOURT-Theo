@@ -134,3 +134,31 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 - [x] Testé au clavier (Échap, bouton « Passer »)
 - [x] Intro non jouée si les animations sont réduites
 - [x] `npm run build` sans erreur
+
+## Entrée 5 — Photo d'arène en fond de page
+
+### 1. Spécification (reconstituée après coup)
+
+- **Objectif** : afficher une photo d'arène derrière tout le site.
+- **Comportement responsive** : la photo couvre l'écran et reste fixe pendant le défilement, de 320px à 1920px.
+- **Contraintes** : texte lisible partout (contraste d'au moins 4,5:1), image légère malgré une source de 612 × 344.
+- **Critères d'acceptation** : aucun débordement horizontal, liens et focus clavier visibles sur le fond sombre.
+
+### 2. Prompt
+
+> mets ça en arrière plan du site. Adapte la qualité et la résolution de l'image si il faut [image d'une arène de basket]
+
+### 3. Analyse du résultat
+
+| Élément proposé | Décision | Justification |
+| --- | --- | --- |
+| Photo agrandie en 1600 × 900, légèrement lissée, en WebP | Conservé | 64 Ko ; le flou de l'agrandissement est masqué par l'assombrissement |
+| `background-attachment: fixed` | Rejeté | Mal géré par Safari sur iPhone : un pseudo-élément `position: fixed` à la place |
+| Liens orange sur le fond | Corrigé | Contraste mesuré à 2,65:1 au pire endroit : liens blancs soulignés |
+| Logo sombre directement sur le fond (page équipe) | Corrigé | Le logo des Nets disparaissait : fond blanc derrière le grand logo |
+
+### 4. Vérification
+
+- [x] Captures des 5 pages en mobile et ordinateur
+- [x] Aucun débordement à 320px et 390px
+- [x] `npm run build` et `npm run lint` sans erreur

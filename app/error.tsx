@@ -10,7 +10,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
   }, [error]);
 
   return (
-    <div role="alert" className="rounded-lg border border-red-300 bg-red-50 p-6">
+    <div role="alert" className="rounded-lg border border-red-300 bg-red-50 text-stone-900 p-6">
       <h1 className="text-xl font-bold">Impossible de charger les données</h1>
       <p className="mt-2 text-stone-800">
         L&apos;API NBA n&apos;a pas répondu. Elle limite le nombre de requêtes à 5 par minute : patientez un

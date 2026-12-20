@@ -8,7 +8,7 @@ export default function PlayerList({ players }: { players: Player[] }) {
     <>
       <ul className="grid gap-3 sm:grid-cols-2 md:hidden">
         {players.map((p) => (
-          <li key={p.id} className="rounded-lg border border-stone-200 bg-white p-4">
+          <li key={p.id} className="rounded-lg border border-stone-200 bg-white text-stone-900 p-4">
             <p className="font-semibold">
               {p.first_name} {p.last_name}
               {p.jersey_number && <span className="ml-2 font-normal text-stone-600">#{p.jersey_number}</span>}
@@ -36,7 +36,7 @@ export default function PlayerList({ players }: { players: Player[] }) {
         ))}
       </ul>
 
-      <table className="hidden w-full border-collapse bg-white text-left md:table">
+      <table className="hidden w-full border-collapse bg-white text-stone-900 text-left md:table">
         <thead className="border-b-2 border-stone-300 text-sm text-stone-600">
           <tr>
             <th scope="col" className="p-3">Joueur</th>

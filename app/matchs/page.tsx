@@ -23,13 +23,13 @@ export default async function GamesPage({ searchParams }: PageProps<"/matchs">) 
         <div className="flex gap-2">
           <Link
             href={`/matchs?date=${addDays(day, -1)}`}
-            className="flex-1 rounded border border-stone-300 bg-white px-4 py-3 text-center hover:border-accent"
+            className="flex-1 whitespace-nowrap rounded border border-stone-300 bg-white text-stone-900 px-4 py-3 text-center hover:border-accent"
           >
             ← Veille
           </Link>
           <Link
             href={`/matchs?date=${addDays(day, 1)}`}
-            className="flex-1 rounded border border-stone-300 bg-white px-4 py-3 text-center hover:border-accent"
+            className="flex-1 whitespace-nowrap rounded border border-stone-300 bg-white text-stone-900 px-4 py-3 text-center hover:border-accent"
           >
             Lendemain →
           </Link>
@@ -39,17 +39,17 @@ export default async function GamesPage({ searchParams }: PageProps<"/matchs">) 
       <form className="mt-4 flex flex-wrap items-end gap-2" action="/matchs">
         <label className="flex flex-col text-sm">
           Aller à une date
-          <input type="date" name="date" defaultValue={day} className="mt-1 min-h-11 rounded border border-stone-300 bg-white px-3" />
+          <input type="date" name="date" defaultValue={day} className="mt-1 min-h-11 rounded border border-stone-300 bg-white text-stone-900 px-3" />
         </label>
         <button type="submit" className="min-h-11 rounded bg-accent px-4 font-semibold text-white hover:bg-accent-dark">
           Afficher
         </button>
       </form>
 
-      <p className="mt-6 text-sm text-stone-600">Les journées suivent le calendrier américain, les horaires sont à l&apos;heure de Paris.</p>
+      <p className="mt-6 text-sm text-stone-200">Les journées suivent le calendrier américain, les horaires sont à l&apos;heure de Paris.</p>
 
       {games.length === 0 ? (
-        <p className="mt-6 rounded-lg border border-stone-200 bg-white p-4">Aucun match NBA ce jour-là.</p>
+        <p className="mt-6 rounded-lg border border-stone-200 bg-white text-stone-900 p-4">Aucun match NBA ce jour-là.</p>
       ) : (
         <ul className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {games.map((game) => (

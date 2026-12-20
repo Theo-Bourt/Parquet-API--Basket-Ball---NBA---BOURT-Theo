@@ -8,12 +8,24 @@
 }
 
 body {
-  @apply bg-stone-50 text-stone-900;
+  @apply bg-stone-900 text-white;
+}
+
+/* Photo du terrain, fixe derrière la page, assombrie pour que le texte reste lisible.
+   Un élément fixe plutôt que background-attachment: fixed, mal géré par Safari sur iPhone. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(12 10 9 / 0.65), rgb(12 10 9 / 0.65)), url("/fond.webp") center / cover;
 }
 
 /* Focus bien visible pour la navigation au clavier */
 :focus-visible {
   @apply outline-2 outline-offset-2 outline-accent;
+  /* Anneau blanc en plus, pour rester visible sur le fond sombre */
+  box-shadow: 0 0 0 2px white;
 }
 
 /* Pas de barre de défilement pendant l'intro */

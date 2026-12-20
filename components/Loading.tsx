@@ -2,10 +2,10 @@
 export default function Loading({ label }: { label: string }) {
   return (
     <div role="status" className="animate-pulse motion-reduce:animate-none">
-      <p className="text-stone-700">{label}</p>
+      <p className="text-stone-200">{label}</p>
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {[1, 2, 3].map((n) => (
-          <div key={n} className="h-28 rounded-lg bg-stone-200" />
+          <div key={n} className="h-28 rounded-lg bg-white/20" />
         ))}
       </div>
     </div>

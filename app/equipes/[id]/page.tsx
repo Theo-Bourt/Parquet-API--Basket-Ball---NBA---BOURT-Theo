@@ -35,23 +35,25 @@ export default async function TeamPage({ params }: PageProps<"/equipes/[id]">) {
   return (
     <>
       <p className="mb-4 text-sm">
-        <Link href="/" className="inline-block py-1 text-accent underline">
+        <Link href="/" className="inline-block py-1 underline hover:text-orange-400">
           ← Toutes les équipes
         </Link>
       </p>
 
       <div className="flex items-center gap-4">
-        <TeamBadge id={team.id} large />
+        <div className="shrink-0 rounded-lg bg-white p-2">
+          <TeamBadge id={team.id} large />
+        </div>
         <div className="min-w-0">
           <h1 className="wrap-anywhere text-2xl font-bold sm:text-3xl">{team.full_name}</h1>
-          <p className="text-stone-700">
+          <p className="text-stone-200">
             Conférence {team.conference === "East" ? "Est" : "Ouest"} · Division {team.division}
           </p>
         </div>
       </div>
 
       {played.length > 0 && (
-        <p className="mt-4 inline-block rounded bg-white px-3 py-2 ring-1 ring-stone-200">
+        <p className="mt-4 inline-block rounded bg-white text-stone-900 px-3 py-2 ring-1 ring-stone-200">
           Bilan sur les 3 dernières semaines : <strong>{wins} victoire{wins > 1 ? "s" : ""}</strong>,{" "}
           <strong>
             {played.length - wins} défaite{played.length - wins > 1 ? "s" : ""}
@@ -65,7 +67,7 @@ export default async function TeamPage({ params }: PageProps<"/equipes/[id]">) {
             Derniers résultats
           </h2>
           {played.length === 0 ? (
-            <p className="text-stone-700">Aucun match joué sur cette période.</p>
+            <p className="text-stone-200">Aucun match joué sur cette période.</p>
           ) : (
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
               {played.map((game) => (
@@ -82,7 +84,7 @@ export default async function TeamPage({ params }: PageProps<"/equipes/[id]">) {
             À venir
           </h2>
           {upcoming.length === 0 ? (
-            <p className="text-stone-700">Aucun match prévu dans les 10 prochains jours.</p>
+            <p className="text-stone-200">Aucun match prévu dans les 10 prochains jours.</p>
           ) : (
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
               {upcoming.map((game) => (

@@ -91,9 +91,11 @@ Mesurés sur la version déployée le 20/12/2026. Lighthouse : mode mobile. EcoI
 | `/equipes/14` | 99 / 100 / 100 / 89 | 81 (A) |
 | `/joueurs?q=curry` | 100 / 100 / 100 / 100 | 82 (A) |
 
-## Logos et vidéo
+## Logos, vidéo et fond
 
 La vidéo d'introduction a été exportée depuis un design Canva. Elle est compressée en deux tailles (`public/intro/`) : une pour mobile, une pour les écrans plus larges. Elle n'est téléchargée que si elle est jouée.
+
+La photo d'arène affichée en fond de page a été fournie par l'auteur du projet. Elle est agrandie, assombrie à 65 % pour garder le texte lisible, et convertie en WebP de 1600 × 900 (64 Ko, `public/fond.webp`).
 
 L'API ne fournit pas de logos. Ceux des 30 équipes viennent du site de la NBA et ont été convertis en WebP (239 Ko au total, dans `public/logos/`). Ils restent la propriété de la NBA et des équipes, et sont utilisés ici dans un cadre scolaire, sans but commercial.
 

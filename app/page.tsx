@@ -14,7 +14,7 @@ export default async function HomePage() {
   return (
     <>
       <h1 className="text-2xl font-bold sm:text-3xl">Les 30 équipes NBA</h1>
-      <p className="mt-2 max-w-prose text-stone-700">
+      <p className="mt-2 max-w-prose text-stone-200">
         Choisissez une équipe pour voir ses derniers résultats et ses prochains matchs.
       </p>
 
@@ -41,8 +41,8 @@ export default async function HomePage() {
 function Division({ name, teams }: { name: string; teams: Team[] }) {
   return (
     <div>
-      <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-stone-600">Division {name}</h3>
-      <ul className="divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white">
+      <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-stone-200">Division {name}</h3>
+      <ul className="divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white text-stone-900">
         {teams.map((team) => (
           <li key={team.id}>
             <Link href={`/equipes/${team.id}`} className="flex min-h-14 items-center gap-3 px-3 py-2 hover:bg-orange-50">

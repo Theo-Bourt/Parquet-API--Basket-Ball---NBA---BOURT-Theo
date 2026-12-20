@@ -14,7 +14,7 @@ export default function GameCard({ game, showDate = false }: Props) {
   const visitorWins = finished && game.visitor_team_score > game.home_team_score;
 
   return (
-    <article className="rounded-lg border border-stone-200 bg-white p-4">
+    <article className="rounded-lg border border-stone-200 bg-white text-stone-900 p-4">
       <p className="mb-3 flex justify-between gap-2 text-sm text-stone-600">
         <span>{showDate && finished ? formatShortDate(game.date) : game.postseason ? "Playoffs" : "Saison régulière"}</span>
         <span className="text-right">{formatStatus(game.status)}</span>

@@ -5,7 +5,7 @@ import { getPlayers, searchPlayers } from "@/lib/nba";
 
 export const metadata: Metadata = { title: "Joueurs" };
 
-const pageLink = "rounded border border-stone-300 bg-white px-4 py-3 hover:border-accent";
+const pageLink = "rounded border border-stone-300 bg-white text-stone-900 px-4 py-3 hover:border-accent";
 const suggestions = ["Wembanyama", "Curry", "James", "Jokic"];
 
 export default async function PlayersPage({ searchParams }: PageProps<"/joueurs">) {
@@ -33,18 +33,18 @@ export default async function PlayersPage({ searchParams }: PageProps<"/joueurs"
           defaultValue={query}
           placeholder="Nom ou prénom, ex. Gobert"
           minLength={2}
-          className="min-h-11 min-w-0 flex-1 rounded border border-stone-300 bg-white px-3"
+          className="min-h-11 min-w-0 flex-1 rounded border border-stone-300 bg-white text-stone-900 px-3"
         />
         <button type="submit" className="min-h-11 rounded bg-accent px-4 font-semibold text-white hover:bg-accent-dark">
           Chercher
         </button>
       </form>
 
-      <p className="mt-3 text-stone-700">
+      <p className="mt-3 text-stone-200">
         Quelques idées :{" "}
         {suggestions.map((name, i) => (
           <span key={name}>
-            <Link href={`/joueurs?q=${name}`} className="text-accent underline">
+            <Link href={`/joueurs?q=${name}`} className="underline hover:text-orange-400">
               {name}
             </Link>
             {i < suggestions.length - 1 && ", "}
@@ -53,7 +53,7 @@ export default async function PlayersPage({ searchParams }: PageProps<"/joueurs"
       </p>
 
       {players.length === 0 ? (
-        <p className="mt-6 rounded-lg border border-stone-200 bg-white p-4">
+        <p className="mt-6 rounded-lg border border-stone-200 bg-white text-stone-900 p-4">
           Aucun joueur trouvé pour « {query} ». Vérifiez l&apos;orthographe ou essayez seulement le nom de famille.
         </p>
       ) : (
