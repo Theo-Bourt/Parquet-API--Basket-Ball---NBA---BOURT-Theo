@@ -2,7 +2,7 @@
 
 > Les équipes, les résultats et les joueurs NBA, en français et lisibles sur téléphone.
 
-**Application en ligne :** https://votre-projet.vercel.app _(à compléter après le déploiement)_
+**Application en ligne :** https://parquet-api-basket-ball-nba-bourt-t.vercel.app
 
 **Auteur :** Théo Bourt ([@Theo-Bourt](https://github.com/Theo-Bourt)), EPSI
 
@@ -18,7 +18,7 @@
 
 - Next.js 16 (App Router), TypeScript
 - Framework CSS : **Tailwind CSS v4**. Justification : les classes responsive (`sm:`, `md:`, `lg:`) se lisent directement dans le JSX, ce qui rend les changements de mise en page faciles à suivre, et seul le CSS réellement utilisé est généré (pas de JavaScript ajouté, contrairement aux composants Bootstrap).
-- Données : `fetch()` côté serveur, mise en cache avec `"use cache"` et `cacheLife()`
+- Données : `fetch()` côté serveur, mise en cache avec `"use cache"` (accueil), `"use cache: remote"` (pages rendues à la requête) et `cacheLife()`
 
 ## Lancement du projet
 
@@ -47,7 +47,7 @@ Sans clé, l'application fonctionne sur les données simulées de `lib/mock.ts`.
 
 ## API
 
-Toutes les requêtes passent par le serveur (la clé n'est jamais envoyée au navigateur). Le quota gratuit est de 5 requêtes par minute, d'où la mise en cache.
+Toutes les requêtes passent par le serveur (la clé n'est jamais envoyée au navigateur). Le quota gratuit est de 5 requêtes par minute, d'où la mise en cache. Le cache distant (`"use cache: remote"`) est partagé entre les instances de Vercel : avec le cache en mémoire, chaque visite rappelait l'API.
 
 | Endpoint | Usage | Cache | Documentation |
 | --- | --- | --- | --- |
@@ -78,14 +78,14 @@ Le contenu est limité à 1152px de large (`max-w-6xl`) pour garder des lignes l
 
 ## Audits
 
-Lighthouse : mode mobile, sur la version compilée en local (`npm run build` puis `npm run start`), le 20/12/2026. EcoIndex : à mesurer sur la version déployée.
+Mesurés sur la version déployée le 20/12/2026. Lighthouse : mode mobile. EcoIndex : estimation calculée avec la formule EcoIndex (taille du DOM, nombre de requêtes, poids transféré), en 1920 × 1080.
 
 | Page | Lighthouse (perf. / access. / bonnes pratiques / SEO) | EcoIndex |
 | --- | --- | --- |
-| `/` | 100 / 100 / 100 / 100 | |
-| `/matchs` | 98 / 100 / 100 / 100 | |
-| `/equipes/14` | 98 / 100 / 100 / 90 | |
-| `/joueurs?q=curry` | 99 / 100 / 100 / 100 | |
+| `/` | 100 / 100 / 100 / 100 | 84 (A) |
+| `/matchs` | 98 / 100 / 100 / 100 | 85 (A) |
+| `/equipes/14` | 98 / 100 / 100 / 90 | 83 (A) |
+| `/joueurs?q=curry` | 100 / 100 / 100 / 100 | 83 (A) |
 
 ## Accessibilité
 

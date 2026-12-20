@@ -54,7 +54,8 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 | Élément proposé | Décision | Justification |
 | --- | --- | --- |
 | Paramètres construits avec `URLSearchParams` | Conservé | Encodage correct des valeurs (espaces, crochets de `team_ids[]`) |
-| `"use cache"` + `cacheLife` différent par fonction | Conservé | `weeks` pour les équipes (stables), `minutes` pour les scores, `days` pour les joueurs : limite les appels face au quota |
+| `"use cache"` sur toutes les fonctions | Corrigé | Sur Vercel, le cache en mémoire était perdu entre deux visites : 8 visites de la même page donnaient 5 succès puis 3 erreurs de quota. Remplacé par `"use cache: remote"` pour les pages rendues à la requête |
+| `cacheLife` différent par fonction | Conservé | `weeks` pour les équipes (stables), `minutes` pour les scores, `days` pour les joueurs : limite les appels face au quota |
 | Message d'erreur détaillé affiché dans `error.tsx` via `error.message` | Corrigé | En production, Next.js masque le message des erreurs serveur : `error.tsx` affiche désormais un texte fixe, le détail reste dans les logs |
 | Recherche directe de « LeBron James » | Corrigé | L'API cherche dans le prénom **ou** le nom : on envoie le dernier mot puis on filtre sur le nom complet |
 | Recherche limitée à 25 résultats avant le filtre sur le nom complet | Corrigé | Un joueur au nom courant pouvait manquer : on demande 100 résultats, on filtre, puis on en garde 25 |
