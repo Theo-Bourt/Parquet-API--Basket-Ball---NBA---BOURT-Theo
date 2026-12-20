@@ -14,7 +14,7 @@ export default function PlayerList({ players }: { players: Player[] }) {
               {p.jersey_number && <span className="ml-2 font-normal text-stone-600">#{p.jersey_number}</span>}
             </p>
             <p className="text-sm">
-              <Link href={`/equipes/${p.team.id}`} className="text-accent underline">
+              <Link href={`/equipes/${p.team.id}`} className="inline-block py-1 text-accent underline">
                 {p.team.full_name}
               </Link>
             </p>
@@ -55,7 +55,7 @@ export default function PlayerList({ players }: { players: Player[] }) {
                 {p.first_name} {p.last_name}
               </th>
               <td className="p-3">
-                <Link href={`/equipes/${p.team.id}`} className="text-accent underline">
+                <Link href={`/equipes/${p.team.id}`} className="inline-block py-1 text-accent underline">
                   {p.team.abbreviation}
                 </Link>
               </td>

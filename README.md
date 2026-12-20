@@ -72,23 +72,23 @@ Le contenu est limité à 1152px de large (`max-w-6xl`) pour garder des lignes l
 
 | Mobile | Tablette | Desktop |
 | --- | --- | --- |
-| ![](docs/mobile.png) | ![](docs/tablette.png) | ![](docs/desktop.png) |
+| ![Page Matchs sur mobile](docs/mobile.png) | ![Recherche de joueurs sur tablette](docs/tablette.png) | ![Page des Lakers sur desktop](docs/desktop.png) |
 
 ## Audits
 
-Réalisés sur la version déployée, en mode mobile.
+Lighthouse : mode mobile, sur la version compilée en local (`npm run build` puis `npm run start`), le 20/12/2026. EcoIndex : à mesurer sur la version déployée.
 
 | Page | Lighthouse (perf. / access. / bonnes pratiques / SEO) | EcoIndex |
 | --- | --- | --- |
-| `/` | | |
-| `/matchs` | | |
-| `/equipes/14` | | |
-| `/joueurs?q=curry` | | |
+| `/` | 100 / 100 / 100 / 100 | |
+| `/matchs` | 98 / 100 / 100 / 100 | |
+| `/equipes/14` | 98 / 100 / 100 / 90 | |
+| `/joueurs?q=curry` | 99 / 100 / 100 / 100 | |
 
 ## Accessibilité
 
 - Lien d'évitement « Aller au contenu », focus visible sur tous les éléments
-- Menu mobile : vrai `<button>` avec `aria-expanded`, fermeture par Échap, cibles de 44px minimum
+- Menu mobile : vrai `<button>` avec `aria-expanded`, fermeture par Échap avec retour du focus sur le bouton, cibles de 44px minimum
 - Lien actif signalé par `aria-current="page"`
 - Tableau des joueurs avec en-têtes `<th scope>`, statistiques mobiles en liste de définitions
 - Contraste de l'orange (#c2410c) sur blanc : 5,2:1

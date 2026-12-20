@@ -42,7 +42,7 @@ function TeamRow({
   return (
     <div className="flex items-center gap-3 py-1">
       <TeamBadge abbreviation={team.abbreviation} />
-      <Link href={`/equipes/${team.id}`} className={`flex-1 hover:underline ${winner ? "font-semibold" : ""}`}>
+      <Link href={`/equipes/${team.id}`} className={`min-w-0 flex-1 wrap-anywhere hover:underline ${winner ? "font-semibold" : ""}`}>
         {team.full_name}
         {home && <span className="sr-only"> (à domicile)</span>}
       </Link>

@@ -26,13 +26,14 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 | Bouton `<button aria-expanded aria-controls>` | Conservé | Accessible au clavier et annoncé par les lecteurs d'écran |
 | Lien actif calculé avec `usePathname()` | Corrigé | Le build échouait sur `/equipes/[id]` : avec Cache Components, l'URL n'est connue qu'à la requête. Remplacé par `useSelectedLayoutSegment()` dans un sous-composant entouré de `<Suspense>`, dont le fallback affiche les mêmes liens sans état actif |
 | Lien actif signalé par `aria-current="page"`, aussi utilisé pour le style | Conservé | L'information ne repose pas uniquement sur la couleur |
+| Fermeture du menu avec Échap | Corrigé | Le focus était perdu avec le lien masqué ; il revient maintenant sur le bouton « Menu » |
 | Fermeture du menu au clic sur un lien | Conservé | Sinon le menu reste ouvert après la navigation côté client |
 
 ### 4. Vérification
 
-- [x] Testé à 360px, 768px, 1280px
-- [ ] Testé au clavier (Tab, Entrée, Échap)
-- [ ] Testé avec agrandissement à 200 %
+- [x] Testé de 320px à 1920px : aucun défilement horizontal (tests automatisés dans Chrome)
+- [x] Testé au clavier (Tab, Entrée, Échap, touches simulées dans Chrome)
+- [x] Testé avec un texte agrandi à 200 % : pas de débordement
 - [x] `npm run build` sans erreur
 
 ## Entrée 2 — Couche de service (`lib/nba.ts`)
@@ -92,12 +93,12 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 | Date du jour calculée avec `new Date()` directement dans la page | Corrigé | Erreur Next.js « unstable value `new Date()` while prerendering » : la date aurait été figée au build. Ajout de `await io()` avant la lecture |
 | Date « du jour » au fuseau de New York | Conservé | Les matchs NBA sont datés à l'heure américaine : à 8 h à Paris, les matchs de la nuit sont ceux de la veille à New York |
 | Heure de Paris affichée à côté de la date américaine | Corrigé | Un match du 21 décembre à New York se joue le 22 à 4 h à Paris : le jour est maintenant converti avec l'heure |
-| Barre « Veille / date / Lendemain » sur une ligne avec retour à la ligne automatique | Corrigé | À 360px, la date se retrouvait entre les deux boutons empilés. Réorganisée avec `order` : date au-dessus, boutons côte à côte |
+| Barre « Veille / date / Lendemain » sur une ligne avec retour à la ligne automatique | Corrigé | À 360px, la date se retrouvait entre les deux boutons empilés. Une première correction avec `order` a été rejetée : l'ordre du clavier ne suivait plus l'ordre affiché (Cours, 5.4). Version finale sans `order` : la date, puis les deux boutons |
 
 ### 4. Vérification
 
-- [x] Testé à 360px, 768px, 1280px
-- [ ] Testé au clavier
-- [ ] Testé avec agrandissement à 200 %
+- [x] Testé de 320px à 1920px : aucun défilement horizontal (tests automatisés dans Chrome)
+- [x] Testé au clavier (touches simulées dans Chrome) : l'ordre du focus suit l'ordre affiché
+- [x] Testé avec un texte agrandi à 200 % : pas de débordement
 - [x] `npm run build` sans erreur
 - Autres : date invalide (`?date=abc`) → retour à la date du jour

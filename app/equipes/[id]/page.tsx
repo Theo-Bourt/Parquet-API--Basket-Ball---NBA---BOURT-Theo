@@ -35,15 +35,15 @@ export default async function TeamPage({ params }: PageProps<"/equipes/[id]">) {
   return (
     <>
       <p className="mb-4 text-sm">
-        <Link href="/" className="text-accent underline">
+        <Link href="/" className="inline-block py-1 text-accent underline">
           ← Toutes les équipes
         </Link>
       </p>
 
       <div className="flex items-center gap-4">
         <TeamBadge abbreviation={team.abbreviation} large />
-        <div>
-          <h1 className="text-2xl font-bold sm:text-3xl">{team.full_name}</h1>
+        <div className="min-w-0">
+          <h1 className="wrap-anywhere text-2xl font-bold sm:text-3xl">{team.full_name}</h1>
           <p className="text-stone-700">
             Conférence {team.conference === "East" ? "Est" : "Ouest"} · Division {team.division}
           </p>

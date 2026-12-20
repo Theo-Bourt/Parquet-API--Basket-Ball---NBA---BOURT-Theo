@@ -28,7 +28,7 @@ export default async function PlayersPage({ searchParams }: PageProps<"/joueurs"
           defaultValue={query}
           placeholder="Nom ou prénom, ex. Gobert"
           minLength={2}
-          className="min-h-11 flex-1 rounded border border-stone-300 bg-white px-3"
+          className="min-h-11 min-w-0 flex-1 rounded border border-stone-300 bg-white px-3"
         />
         <button type="submit" className="min-h-11 rounded bg-accent px-4 font-semibold text-white hover:bg-accent-dark">
           Chercher

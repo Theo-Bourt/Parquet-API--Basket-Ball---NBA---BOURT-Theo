@@ -3,7 +3,7 @@
 // Composant client : il gère l'ouverture du menu sur mobile et le lien actif.
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 
 // segments : premier dossier de l'URL pour lequel le lien est considéré comme actif
 const links = [
@@ -14,7 +14,16 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
+
+  // Échap ferme le menu et rend le focus au bouton, sinon il serait perdu avec le lien masqué
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "Escape" && open) {
+      close();
+      menuButton.current?.focus();
+    }
+  }
 
   return (
     <header className="bg-stone-900 text-white">
@@ -24,12 +33,13 @@ export default function Header() {
         </Link>
 
         <button
+          ref={menuButton}
           type="button"
           className="min-h-11 min-w-11 rounded px-3 md:hidden"
           aria-expanded={open}
           aria-controls="menu-principal"
           onClick={() => setOpen(!open)}
-          onKeyDown={(e) => e.key === "Escape" && close()}
+          onKeyDown={handleKeyDown}
         >
           {open ? "Fermer" : "Menu"}
         </button>
@@ -38,7 +48,7 @@ export default function Header() {
           id="menu-principal"
           aria-label="Navigation principale"
           className={`${open ? "block" : "hidden"} w-full pb-3 md:block md:w-auto md:pb-0`}
-          onKeyDown={(e) => e.key === "Escape" && close()}
+          onKeyDown={handleKeyDown}
         >
           {/* L'URL n'est connue qu'à la requête : en attendant, les liens s'affichent sans état actif */}
           <Suspense fallback={<NavLinks segment={undefined} onNavigate={close} />}>
