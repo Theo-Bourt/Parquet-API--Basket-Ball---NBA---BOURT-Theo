@@ -4,6 +4,8 @@
 
 **Application en ligne :** https://votre-projet.vercel.app _(à compléter après le déploiement)_
 
+**Auteur :** Théo Bourt ([@Theo-Bourt](https://github.com/Theo-Bourt)), EPSI
+
 ## Présentation
 
 - **Objet :** consulter l'actualité sportive de la NBA à partir de l'API publique [balldontlie](https://www.balldontlie.io).
