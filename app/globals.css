@@ -21,6 +21,16 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 
+/* Fondu à la fermeture de l'intro */
+.intro {
+  opacity: 0;
+  transition: opacity 0.5s, display 0.5s allow-discrete, overlay 0.5s allow-discrete;
+}
+
+.intro[open] {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

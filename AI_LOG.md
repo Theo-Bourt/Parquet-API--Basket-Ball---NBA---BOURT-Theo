@@ -109,8 +109,8 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 ### 1. Spécification (reconstituée après coup)
 
 - **Objectif** : donner une identité au site à l'ouverture, rendre les équipes reconnaissables et permettre de parcourir tous les joueurs.
-- **Comportement responsive** : le dessin garde ses proportions et s'adapte à la hauteur ou à la largeur disponible, de 360px à 3840px.
-- **Contraintes** : image nette en 4K, poids faible, intro toujours contournable, respect de `prefers-reduced-motion`.
+- **Comportement responsive** : vidéo plein écran sur mobile et tablette, vidéo et titre côte à côte à partir de 1024px.
+- **Contraintes** : image nette, poids faible, intro toujours contournable, respect de `prefers-reduced-motion`.
 - **Critères d'acceptation** : jouée une seule fois par visite, fermeture avec Échap ou « Passer », aucun logo manquant.
 
 ### 2. Prompt
@@ -121,14 +121,16 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 
 | Élément proposé | Décision | Justification |
 | --- | --- | --- |
-| Reprendre la vidéo Pinterest | Rejeté | Œuvre d'un autre auteur, et définition insuffisante pour la 4K. Remplacée par une animation SVG originale, nette à toutes les tailles et bien plus légère qu'une vidéo |
+| Reprendre la vidéo Pinterest | Rejeté | Œuvre d'un autre auteur, et définition insuffisante pour la 4K. Remplacée d'abord par une animation SVG, puis par une autre vidéo, exportée depuis un design Canva |
+| Vidéo en plein écran sur tous les supports | Corrigé | Vidéo verticale de 1044 × 1982 : sur ordinateur, elle occupe une moitié d'écran, à côté du titre, pour rester nette |
+| Vidéo chargée avec la page | Corrigé | `preload="none"` et deux tailles de fichier : elle n'est téléchargée que si elle est jouée |
 | Intro dans un `<dialog>` ouvert avec `showModal()` | Conservé | Échap et blocage du reste de la page gérés par le navigateur |
 | Logos SVG d'origine | Corrigé | Convertis en WebP de 144px et servis depuis le site : 239 Ko pour les 30 |
 | Liste des seuls joueurs actifs | Rejeté | Endpoint payant : la liste contient aussi les joueurs retraités, ce qui est indiqué sur la page |
 
 ### 4. Vérification
 
-- [x] Testé de 320px à 1920px, et l'intro à 3840 × 2160
+- [x] Testé de 320px à 1920px
 - [x] Testé au clavier (Échap, bouton « Passer »)
 - [x] Intro non jouée si les animations sont réduites
 - [x] `npm run build` sans erreur

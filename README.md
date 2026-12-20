@@ -42,7 +42,7 @@ Avec une clé, `npm run build` appelle `/teams` pour générer l'accueil. Si le 
 | `/joueurs?cursor=25` | Tous les joueurs, actifs et retraités, 25 par page |
 
 - `app/` : pages, `loading.tsx` (états de chargement), `error.tsx` (erreurs d'API), `not-found.tsx`
-- `components/` : `Header` (composant client, pour le menu mobile), `Intro` (composant client, animation SVG d'ouverture), `GameCard`, `PlayerList`, `TeamBadge`, `Loading`
+- `components/` : `Header` (composant client, pour le menu mobile), `Intro` (composant client, vidéo d'ouverture), `GameCard`, `PlayerList`, `TeamBadge`, `Loading`
 - `lib/nba.ts` : couche de service, seule à connaître les URL de l'API
 - `lib/types.ts` : types des réponses de l'API
 - `lib/format.ts` : dates, fuseaux horaires, conversions d'unités
@@ -70,6 +70,7 @@ Conception mobile-first : les styles de base visent un écran de 320px, les pré
 | `md` 768px | Menu affiché en entier ; matchs sur 2 colonnes ; joueurs en **tableau** | Les 3 liens tiennent dans l'en-tête ; un tableau à 5 colonnes reste lisible sans défilement horizontal |
 | `lg` 1024px | Divisions sur 3 colonnes (une conférence par ligne) ; page équipe en 2 colonnes (résultats / à venir) ; colonnes « Pays » et « Draft » ajoutées au tableau | Les 3 divisions d'une conférence se comparent d'un coup d'œil |
 | `xl` 1280px | Matchs sur 3 colonnes | Une soirée compte souvent 6 à 12 matchs : 3 colonnes évitent un long défilement |
+| Intro, `lg` 1024px | Vidéo plein écran avec titre par-dessus, puis titre et vidéo côte à côte | La vidéo est verticale : en plein écran sur ordinateur, elle serait floue et très recadrée |
 
 Le contenu est limité à 1152px de large (`max-w-6xl`) pour garder des lignes lisibles sur grand écran.
 
@@ -90,7 +91,9 @@ Mesurés sur la version déployée le 20/12/2026. Lighthouse : mode mobile. EcoI
 | `/equipes/14` | 99 / 100 / 100 / 89 | 81 (A) |
 | `/joueurs?q=curry` | 100 / 100 / 100 / 100 | 82 (A) |
 
-## Logos
+## Logos et vidéo
+
+La vidéo d'introduction a été exportée depuis un design Canva. Elle est compressée en deux tailles (`public/intro/`) : une pour mobile, une pour les écrans plus larges. Elle n'est téléchargée que si elle est jouée.
 
 L'API ne fournit pas de logos. Ceux des 30 équipes viennent du site de la NBA et ont été convertis en WebP (239 Ko au total, dans `public/logos/`). Ils restent la propriété de la NBA et des équipes, et sont utilisés ici dans un cadre scolaire, sans but commercial.
 
