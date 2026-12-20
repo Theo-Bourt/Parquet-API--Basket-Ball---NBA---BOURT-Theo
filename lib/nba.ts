@@ -36,9 +36,14 @@ export async function getTeams(): Promise<Team[]> {
   cacheLife("weeks");
   if (!API_KEY) return mockTeams;
 
-  const { data } = await request<ListResponse<Team>>("/teams");
-  // L'API renvoie aussi d'anciennes franchises : les 30 actuelles ont les id 1 à 30
-  return data.filter((team) => team.id <= 30);
+  try {
+    const { data } = await request<ListResponse<Team>>("/teams");
+    // L'API renvoie aussi d'anciennes franchises : les 30 actuelles ont les id 1 à 30
+    return data.filter((team) => team.id <= 30);
+  } catch {
+    // Quota atteint pendant le build : on garde la copie locale, identique à la réponse de l'API
+    return mockTeams;
+  }
 }
 
 // GET /teams/{id}

@@ -29,7 +29,7 @@
 
 Sans clé, l'application fonctionne sur les données simulées de `lib/mock.ts`.
 
-Avec une clé, `npm run build` appelle `/teams` pour générer l'accueil : si le quota vient d'être atteint, le build échoue et il faut le relancer une minute plus tard.
+Avec une clé, `npm run build` appelle `/teams` pour générer l'accueil. Si le quota est atteint à ce moment-là, la copie locale des 30 équipes est utilisée, pour que le build n'échoue pas.
 
 ## Architecture
 
