@@ -85,10 +85,10 @@ Mesurés sur la version déployée le 20/12/2026. Lighthouse : mode mobile. EcoI
 
 | Page | Lighthouse (perf. / access. / bonnes pratiques / SEO) | EcoIndex |
 | --- | --- | --- |
-| `/` | 100 / 100 / 100 / 100 | 84 (A) |
-| `/matchs` | 98 / 100 / 100 / 100 | 85 (A) |
-| `/equipes/14` | 98 / 100 / 100 / 90 | 83 (A) |
-| `/joueurs?q=curry` | 100 / 100 / 100 / 100 | 83 (A) |
+| `/` | 100 / 100 / 100 / 100 | 75 (B) |
+| `/matchs` | 99 / 100 / 100 / 100 | 80 (B) |
+| `/equipes/14` | 99 / 100 / 100 / 89 | 81 (A) |
+| `/joueurs?q=curry` | 100 / 100 / 100 / 100 | 82 (A) |
 
 ## Logos
 
