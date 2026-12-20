@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PlayerList from "@/components/PlayerList";
-import { searchPlayers } from "@/lib/nba";
+import { getPlayers, searchPlayers } from "@/lib/nba";
 
 export const metadata: Metadata = { title: "Joueurs" };
 
+const pageLink = "rounded border border-stone-300 bg-white px-4 py-3 hover:border-accent";
 const suggestions = ["Wembanyama", "Curry", "James", "Jokic"];
 
 export default async function PlayersPage({ searchParams }: PageProps<"/joueurs">) {
-  const { q } = await searchParams;
+  const { q, cursor } = await searchParams;
   const query = typeof q === "string" ? q.trim() : "";
-  const players = query.length >= 2 ? await searchPlayers(query) : [];
+  const searching = query.length >= 2;
+  const start = Number(cursor) > 0 ? Math.floor(Number(cursor)) : 0;
+  const { players, nextCursor } = searching
+    ? { players: await searchPlayers(query), nextCursor: undefined }
+    : await getPlayers(start);
 
   return (
     <>
-      <h1 className="text-2xl font-bold sm:text-3xl">Rechercher un joueur</h1>
+      <h1 className="text-2xl font-bold sm:text-3xl">Joueurs NBA</h1>
 
       {/* Formulaire GET : la recherche fonctionne sans JavaScript et l'URL peut être partagée */}
       <form action="/joueurs" role="search" className="mt-4 flex max-w-xl gap-2">
@@ -35,28 +40,46 @@ export default async function PlayersPage({ searchParams }: PageProps<"/joueurs"
         </button>
       </form>
 
-      {query.length < 2 ? (
-        <p className="mt-6 text-stone-700">
-          Quelques idées :{" "}
-          {suggestions.map((name, i) => (
-            <span key={name}>
-              <Link href={`/joueurs?q=${name}`} className="text-accent underline">
-                {name}
-              </Link>
-              {i < suggestions.length - 1 && ", "}
-            </span>
-          ))}
-        </p>
-      ) : players.length === 0 ? (
+      <p className="mt-3 text-stone-700">
+        Quelques idées :{" "}
+        {suggestions.map((name, i) => (
+          <span key={name}>
+            <Link href={`/joueurs?q=${name}`} className="text-accent underline">
+              {name}
+            </Link>
+            {i < suggestions.length - 1 && ", "}
+          </span>
+        ))}
+      </p>
+
+      {players.length === 0 ? (
         <p className="mt-6 rounded-lg border border-stone-200 bg-white p-4">
           Aucun joueur trouvé pour « {query} ». Vérifiez l&apos;orthographe ou essayez seulement le nom de famille.
         </p>
       ) : (
         <section aria-labelledby="resultats" className="mt-6">
           <h2 id="resultats" className="mb-3 text-lg font-semibold">
-            {players.length} résultat{players.length > 1 ? "s" : ""} pour « {query} »
+            {searching
+              ? `${players.length} résultat${players.length > 1 ? "s" : ""} pour « ${query} »`
+              : "Tous les joueurs, actifs et retraités"}
           </h2>
           <PlayerList players={players} />
+          {!searching && (
+            <nav aria-label="Pages de joueurs" className="mt-6 flex justify-between gap-2">
+              {start > 0 ? (
+                <Link href="/joueurs" className={pageLink}>
+                  ← Première page
+                </Link>
+              ) : (
+                <span />
+              )}
+              {nextCursor && (
+                <Link href={`/joueurs?cursor=${nextCursor}`} className={pageLink}>
+                  Page suivante →
+                </Link>
+              )}
+            </nav>
+          )}
         </section>
       )}
     </>

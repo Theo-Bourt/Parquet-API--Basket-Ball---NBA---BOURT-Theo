@@ -16,6 +16,11 @@ body {
   @apply outline-2 outline-offset-2 outline-accent;
 }
 
+/* Pas de barre de défilement pendant l'intro */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

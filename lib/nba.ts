@@ -86,6 +86,19 @@ export async function getTeamGames(teamId: number, startDate: string, endDate: s
   return data;
 }
 
+// GET /players?cursor=... — tous les joueurs, actifs et retraités, 25 par page.
+// next_cursor indique où commence la page suivante (absent sur la dernière).
+export async function getPlayers(cursor: number): Promise<{ players: Player[]; nextCursor?: number }> {
+  "use cache: remote";
+  cacheLife("days");
+  if (!API_KEY) return { players: mockPlayers };
+
+  const params = new URLSearchParams({ per_page: "25" });
+  if (cursor > 0) params.set("cursor", String(cursor));
+  const { data, meta } = await request<ListResponse<Player>>("/players", params);
+  return { players: data, nextCursor: meta?.next_cursor };
+}
+
 // GET /players?search=...
 export async function searchPlayers(query: string): Promise<Player[]> {
   "use cache: remote";

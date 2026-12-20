@@ -41,7 +41,7 @@ export default async function TeamPage({ params }: PageProps<"/equipes/[id]">) {
       </p>
 
       <div className="flex items-center gap-4">
-        <TeamBadge abbreviation={team.abbreviation} large />
+        <TeamBadge id={team.id} large />
         <div className="min-w-0">
           <h1 className="wrap-anywhere text-2xl font-bold sm:text-3xl">{team.full_name}</h1>
           <p className="text-stone-700">

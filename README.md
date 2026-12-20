@@ -39,9 +39,10 @@ Avec une clé, `npm run build` appelle `/teams` pour générer l'accueil : si le
 | `/equipes/[id]` | Fiche d'une équipe : bilan, derniers résultats (3 semaines), matchs à venir (10 jours) |
 | `/matchs?date=AAAA-MM-JJ` | Matchs d'une journée, navigation jour par jour ou par calendrier |
 | `/joueurs?q=nom` | Recherche de joueurs (formulaire GET, fonctionne sans JavaScript) |
+| `/joueurs?cursor=25` | Tous les joueurs, actifs et retraités, 25 par page |
 
 - `app/` : pages, `loading.tsx` (états de chargement), `error.tsx` (erreurs d'API), `not-found.tsx`
-- `components/` : `Header` (seul composant client, pour le menu mobile), `GameCard`, `PlayerList`, `TeamBadge`, `Loading`
+- `components/` : `Header` (composant client, pour le menu mobile), `Intro` (composant client, animation SVG d'ouverture), `GameCard`, `PlayerList`, `TeamBadge`, `Loading`
 - `lib/nba.ts` : couche de service, seule à connaître les URL de l'API
 - `lib/types.ts` : types des réponses de l'API
 - `lib/format.ts` : dates, fuseaux horaires, conversions d'unités
@@ -56,7 +57,7 @@ Toutes les requêtes passent par le serveur (la clé n'est jamais envoyée au na
 | `GET /v1/teams` | Liste des équipes (accueil) | `weeks` | [Teams](https://docs.balldontlie.io) |
 | `GET /v1/teams/{id}` | En-tête de la page équipe | `weeks` | [Team](https://docs.balldontlie.io) |
 | `GET /v1/games` | Matchs d'un jour (`dates[]`) et d'une équipe (`team_ids[]`, `start_date`, `end_date`) | `minutes` | [Games](https://docs.balldontlie.io) |
-| `GET /v1/players` | Recherche de joueurs (`search`) | `days` | [Players](https://docs.balldontlie.io) |
+| `GET /v1/players` | Recherche de joueurs (`search`) et liste paginée (`cursor`) | `days` | [Players](https://docs.balldontlie.io) |
 
 ## Responsive
 
@@ -89,6 +90,10 @@ Mesurés sur la version déployée le 20/12/2026. Lighthouse : mode mobile. EcoI
 | `/equipes/14` | 98 / 100 / 100 / 90 | 83 (A) |
 | `/joueurs?q=curry` | 100 / 100 / 100 / 100 | 83 (A) |
 
+## Logos
+
+L'API ne fournit pas de logos. Ceux des 30 équipes viennent du site de la NBA et ont été convertis en WebP (239 Ko au total, dans `public/logos/`). Ils restent la propriété de la NBA et des équipes, et sont utilisés ici dans un cadre scolaire, sans but commercial.
+
 ## Accessibilité
 
 - Lien d'évitement « Aller au contenu », focus visible sur tous les éléments
@@ -96,4 +101,5 @@ Mesurés sur la version déployée le 20/12/2026. Lighthouse : mode mobile. EcoI
 - Lien actif signalé par `aria-current="page"`
 - Tableau des joueurs avec en-têtes `<th scope>`, statistiques mobiles en liste de définitions
 - Contraste de l'orange (#c2410c) sur blanc : 5,2:1
-- Animation du chargement désactivée si `prefers-reduced-motion`
+- Intro : `<dialog>` natif, jouée une fois par visite, bouton « Passer » et touche Échap
+- Intro et animation du chargement désactivées si `prefers-reduced-motion`

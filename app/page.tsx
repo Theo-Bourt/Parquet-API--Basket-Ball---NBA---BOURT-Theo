@@ -46,7 +46,7 @@ function Division({ name, teams }: { name: string; teams: Team[] }) {
         {teams.map((team) => (
           <li key={team.id}>
             <Link href={`/equipes/${team.id}`} className="flex min-h-14 items-center gap-3 px-3 py-2 hover:bg-orange-50">
-              <TeamBadge abbreviation={team.abbreviation} />
+              <TeamBadge id={team.id} />
               <span>
                 <span className="block font-medium">{team.name}</span>
                 <span className="block text-sm text-stone-600">{team.city}</span>

@@ -103,3 +103,32 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 - [x] Testé avec un texte agrandi à 200 % : pas de débordement
 - [x] `npm run build` sans erreur
 - Autres : date invalide (`?date=abc`) → retour à la date du jour
+
+## Entrée 4 — Intro, logos et liste des joueurs
+
+### 1. Spécification (reconstituée après coup)
+
+- **Objectif** : donner une identité au site à l'ouverture, rendre les équipes reconnaissables et permettre de parcourir tous les joueurs.
+- **Comportement responsive** : le dessin garde ses proportions et s'adapte à la hauteur ou à la largeur disponible, de 360px à 3840px.
+- **Contraintes** : image nette en 4K, poids faible, intro toujours contournable, respect de `prefers-reduced-motion`.
+- **Critères d'acceptation** : jouée une seule fois par visite, fermeture avec Échap ou « Passer », aucun logo manquant.
+
+### 2. Prompt
+
+> Fait au mieux pour récupérer tous les logos des équipes et tous les joueurs. J'aimerais aussi cette introduction en 4k sur le site lorsqu'on l'ouvre [lien vers une vidéo Pinterest]
+
+### 3. Analyse du résultat
+
+| Élément proposé | Décision | Justification |
+| --- | --- | --- |
+| Reprendre la vidéo Pinterest | Rejeté | Œuvre d'un autre auteur, et définition insuffisante pour la 4K. Remplacée par une animation SVG originale, nette à toutes les tailles et bien plus légère qu'une vidéo |
+| Intro dans un `<dialog>` ouvert avec `showModal()` | Conservé | Échap et blocage du reste de la page gérés par le navigateur |
+| Logos SVG d'origine | Corrigé | Convertis en WebP de 144px et servis depuis le site : 239 Ko pour les 30 |
+| Liste des seuls joueurs actifs | Rejeté | Endpoint payant : la liste contient aussi les joueurs retraités, ce qui est indiqué sur la page |
+
+### 4. Vérification
+
+- [x] Testé de 320px à 1920px, et l'intro à 3840 × 2160
+- [x] Testé au clavier (Échap, bouton « Passer »)
+- [x] Intro non jouée si les animations sont réduites
+- [x] `npm run build` sans erreur

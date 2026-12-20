@@ -1,13 +1,18 @@
-// Pastille avec l'abréviation de l'équipe (l'API ne fournit pas de logos).
-export default function TeamBadge({ abbreviation, large = false }: { abbreviation: string; large?: boolean }) {
+import Image from "next/image";
+
+// Logo de l'équipe, rangé dans public/logos sous son id balldontlie.
+// alt vide : le nom de l'équipe est toujours écrit à côté.
+export default function TeamBadge({ id, large = false }: { id: number; large?: boolean }) {
+  const size = large ? 72 : 40;
+
   return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-stone-900 font-bold text-white ${
-        large ? "size-16 text-lg" : "size-10 text-xs"
-      }`}
-    >
-      {abbreviation}
-    </span>
+    <Image
+      src={`/logos/${id}.webp`}
+      alt=""
+      width={size}
+      height={size}
+      unoptimized // déjà en WebP à la bonne taille
+      className="shrink-0"
+    />
   );
 }
