@@ -93,7 +93,7 @@ export async function searchPlayers(query: string): Promise<Player[]> {
   // L'API cherche dans le prénom OU le nom : pour "LeBron James", on cherche "James"
   // puis on garde les joueurs dont le nom complet correspond.
   const lastWord = query.split(/\s+/).pop() ?? query;
-  const params = new URLSearchParams({ search: lastWord, per_page: "25" });
+  const params = new URLSearchParams({ search: lastWord, per_page: "100" });
   const { data } = await request<ListResponse<Player>>("/players", params);
-  return data.filter(matches);
+  return data.filter(matches).slice(0, 25);
 }

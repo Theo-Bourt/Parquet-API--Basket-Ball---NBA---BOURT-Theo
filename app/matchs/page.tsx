@@ -46,7 +46,7 @@ export default async function GamesPage({ searchParams }: PageProps<"/matchs">) 
         </button>
       </form>
 
-      <p className="mt-6 text-sm text-stone-600">Dates et horaires au fuseau de New York, heures converties pour Paris.</p>
+      <p className="mt-6 text-sm text-stone-600">Les journées suivent le calendrier américain, les horaires sont à l&apos;heure de Paris.</p>
 
       {games.length === 0 ? (
         <p className="mt-6 rounded-lg border border-stone-200 bg-white p-4">Aucun match NBA ce jour-là.</p>

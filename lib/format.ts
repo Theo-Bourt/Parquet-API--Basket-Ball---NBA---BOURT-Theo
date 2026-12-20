@@ -38,7 +38,10 @@ export function formatShortDate(date: string): string {
 export function formatStatus(status: string): string {
   if (status === "Final") return "Terminé";
   if (status.includes("T") && !isNaN(Date.parse(status))) {
+    // Un match du soir à New York se joue souvent le lendemain à Paris : on affiche aussi le jour
     const time = new Intl.DateTimeFormat("fr-FR", {
+      day: "numeric",
+      month: "short",
       hour: "2-digit",
       minute: "2-digit",
       timeZone: "Europe/Paris",

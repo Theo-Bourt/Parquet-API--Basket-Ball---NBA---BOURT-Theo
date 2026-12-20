@@ -15,9 +15,9 @@ export default function GameCard({ game, showDate = false }: Props) {
 
   return (
     <article className="rounded-lg border border-stone-200 bg-white p-4">
-      <p className="mb-3 flex justify-between text-sm text-stone-600">
-        <span>{showDate ? formatShortDate(game.date) : game.postseason ? "Playoffs" : "Saison régulière"}</span>
-        <span>{formatStatus(game.status)}</span>
+      <p className="mb-3 flex justify-between gap-2 text-sm text-stone-600">
+        <span>{showDate && finished ? formatShortDate(game.date) : game.postseason ? "Playoffs" : "Saison régulière"}</span>
+        <span className="text-right">{formatStatus(game.status)}</span>
       </p>
       {/* Visiteur d'abord, puis l'équipe à domicile, comme dans les résultats américains */}
       <TeamRow team={game.visitor_team} score={game.visitor_team_score} winner={visitorWins} played={game.period > 0} />

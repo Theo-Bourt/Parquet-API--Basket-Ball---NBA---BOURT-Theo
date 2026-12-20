@@ -4,7 +4,7 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 
 ## Entrée 1 — Navigation principale et menu mobile (`components/Header.tsx`)
 
-### 1. Spécification (rédigée avant le prompt)
+### 1. Spécification (reconstituée après coup)
 
 - **Objectif** : accéder aux trois sections (Équipes, Matchs, Joueurs) depuis toutes les pages, en sachant où l'on se trouve.
 - **Comportement responsive** :
@@ -18,8 +18,6 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 ### 2. Prompt
 
 > Réalise ce projet, je veux une API sur la NBA. Je veux quelque chose de relativement simple sans que ça paraisse IA. Ne fait pas de code compliqué
-
-(La spécification ci-dessus a ensuite servi de base à la génération du composant.)
 
 ### 3. Analyse du résultat
 
@@ -39,7 +37,7 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 
 ## Entrée 2 — Couche de service (`lib/nba.ts`)
 
-### 1. Spécification (rédigée avant le prompt)
+### 1. Spécification (reconstituée après coup)
 
 - **Objectif** : regrouper tous les appels à balldontlie dans des fonctions typées ; les pages ne connaissent pas les URL.
 - **Comportement responsive** : sans objet.
@@ -48,7 +46,7 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 
 ### 2. Prompt
 
-> Même prompt que l'entrée 1, puis : passer de `lib/mock.ts` à l'API réelle en gardant les mêmes signatures.
+> Même prompt que l'entrée 1.
 
 ### 3. Analyse du résultat
 
@@ -58,6 +56,7 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 | `"use cache"` + `cacheLife` différent par fonction | Conservé | `weeks` pour les équipes (stables), `minutes` pour les scores, `days` pour les joueurs : limite les appels face au quota |
 | Message d'erreur détaillé affiché dans `error.tsx` via `error.message` | Corrigé | En production, Next.js masque le message des erreurs serveur : `error.tsx` affiche désormais un texte fixe, le détail reste dans les logs |
 | Recherche directe de « LeBron James » | Corrigé | L'API cherche dans le prénom **ou** le nom : on envoie le dernier mot puis on filtre sur le nom complet |
+| Recherche limitée à 25 résultats avant le filtre sur le nom complet | Corrigé | Un joueur au nom courant pouvait manquer : on demande 100 résultats, on filtre, puis on en garde 25 |
 | Composant d'erreur nommé `Error` | Corrigé | Il masquait la classe globale `Error` et cassait `instanceof Error` (erreur TypeScript) ; renommé `ErrorPage` |
 | Filtre des équipes `id <= 30` | Conservé | `/teams` renvoie aussi d'anciennes franchises ; les 30 actuelles ont les id 1 à 30 |
 
@@ -65,12 +64,13 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 
 - [x] Lancement avec une clé invalide : message « Clé d'API refusée » dans les logs serveur, page d'erreur affichée
 - [x] Lancement sans clé : données simulées
-- [ ] Lancement avec une vraie clé (à refaire après création du compte)
+- [x] Lancement avec une vraie clé : les 4 endpoints répondent, types conformes aux réponses
+- [x] Clé absente du JavaScript envoyé au navigateur
 - [x] `npm run build` et `npm run lint` sans erreur
 
 ## Entrée 3 — Page des matchs (`app/matchs/page.tsx`)
 
-### 1. Spécification (rédigée avant le prompt)
+### 1. Spécification (reconstituée après coup)
 
 - **Objectif** : voir les matchs d'une journée et passer facilement d'un jour à l'autre.
 - **Comportement responsive** :
@@ -91,6 +91,7 @@ Outil utilisé : assistant d’IA générative intégré à VS Code.
 | --- | --- | --- |
 | Date du jour calculée avec `new Date()` directement dans la page | Corrigé | Erreur Next.js « unstable value `new Date()` while prerendering » : la date aurait été figée au build. Ajout de `await io()` avant la lecture |
 | Date « du jour » au fuseau de New York | Conservé | Les matchs NBA sont datés à l'heure américaine : à 8 h à Paris, les matchs de la nuit sont ceux de la veille à New York |
+| Heure de Paris affichée à côté de la date américaine | Corrigé | Un match du 21 décembre à New York se joue le 22 à 4 h à Paris : le jour est maintenant converti avec l'heure |
 | Barre « Veille / date / Lendemain » sur une ligne avec retour à la ligne automatique | Corrigé | À 360px, la date se retrouvait entre les deux boutons empilés. Réorganisée avec `order` : date au-dessus, boutons côte à côte |
 
 ### 4. Vérification
